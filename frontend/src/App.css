@@ -1,0 +1,16 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+.container{
+    height: auto;
+    min-height: 100vh;
+    /* border: 2px solid blue; */
+    box-sizing: border-box;
+    /* height: 600px; */
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    background-color: rgb(29, 26, 26);
+}
