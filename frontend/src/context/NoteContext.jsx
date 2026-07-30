@@ -14,7 +14,7 @@ export const Noteprovider=({children})=>{
     const getNotes=async()=>{
         setLoading(true);
         try {
-            const response=await BACKEND_URL.get("/get-notes")
+            const response=await BACKEND_URL.get("/noteapp/get-notes")
             setNotes(response.data)
         } catch (error) {
             console.log("error fetching notes",error)
