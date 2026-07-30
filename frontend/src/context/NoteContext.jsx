@@ -35,7 +35,7 @@ export const Noteprovider=({children})=>{
 
     //update note
     const updateNote=async(id,updateNote)=>{
-        const res=await BACKEND_URL.put(`/update-note/${id}`,updateNote)
+        const res=await BACKEND_URL.put(`/noteapp/update-note/${id}`,updateNote)
         setNotes(notes.map((note)=>(note._id===id?res.data:note)))
     }
 
