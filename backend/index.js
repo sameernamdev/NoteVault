@@ -7,15 +7,32 @@ import cors from "cors"
 
 configDotenv();
 const app=e();
-const port=process.env.port||4002
+const port=process.env.PORT||4002
 
-//database connection code
-try {
-   mongoose.connect(process.env.MONGO_URL)
-   console.log("connected to mongodb") 
-} catch (error) {
-    console.log("there is an error",error)
-}
+// //database connection code
+// try {
+//    mongoose.connect(process.env.MONGO_URL)
+//    console.log("connected to mongodb") 
+// } catch (error) {
+//     console.log("there is an error",error)
+// }
+
+
+const connectDB = async () => {
+  try {
+    await mongoose.connect(process.env.MONGO_URL);
+    console.log("Connected to MongoDB");
+
+    app.listen(port, () => {
+      console.log(`Server running on port ${port}`);
+    });
+  } catch (error) {
+    console.error("MongoDB connection failed:");
+    console.error(error.message);
+  }
+};
+
+connectDB();
 
 
 //routing middleware
