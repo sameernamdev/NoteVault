@@ -29,7 +29,7 @@ export const Noteprovider=({children})=>{
 
     //create note
     const createNote=async(note)=>{
-       const res=await BACKEND_URL.post("/create-note",note)
+       const res=await BACKEND_URL.post("/noteapp/create-note",note)
        setNotes([res.data,...notes])
     }
 
