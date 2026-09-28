@@ -40,10 +40,30 @@ export const Noteprovider=({children})=>{
     }
 
     //delete note
-    const deleteNote=async(id)=>{
-        await BACKEND_URL.delete(`/delete-note/${id}`)
-        setNotes(notes.filter((note)=>(note._id!==id)))
+    // const deleteNote=async(id)=>{
+    //     await BACKEND_URL.delete(`/delete-note/${id}`)
+    //     setNotes(notes.filter((note)=>(note._id!==id)))
+    // }
+    
+// delete note
+const deleteNote = async (id) => {
+    try {
+        await BACKEND_URL.delete(`/noteapp/delete-note/${id}`);
+
+        setNotes((prevNotes) =>
+            prevNotes.filter((note) => note._id !== id)
+        );
+
+        console.log("Note deleted successfully");
+    } catch (error) {
+        console.log(
+            "Error deleting note:",
+            error.response?.data || error.message
+        );
     }
+};
+
+
     return(
     
     <NoteContext.Provider value={{notes,loading,createNote,updateNote,deleteNote}}>
